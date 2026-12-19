@@ -138,13 +138,13 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-Perceiving the world as 3D occupancy supports embodied agents to avoid collisions with any type of obstacle. While open-vocabulary image understanding has prospered recently, how to bind the predicted 3D occupancy grids with open-world semantics still remains under-explored due to the lack of large-scale 3D open-vocabulary annotations. 
+Perceiving the world as 3D occupancy helps embodied agents avoid collisions with any type of obstacle. While open-vocabulary image understanding has prospered recently, how to bind the predicted 3D occupancy grids with open-world semantics remains underexplored due to the lack of large-scale 3D open-vocabulary annotations.
 Hence, instead of building a whole trainable model from scratch, we propose a novel decoupled pipeline to blend 2D foundation models for 3D occupancy. Specifically, we assemble and adapt both a depth foundation model (e.g., MiDaS) and a vision-language foundation model (e.g., CLIP) to lift the 2D semantics to the 3D space, thereby fulfilling 3D occupancy prediction.  
-To fully leverage these models with strong data prior, we introduce two key adaptations. We first integrate a depth adaptor composed of a Zoedepth head and low-rank adaptation (LoRA), which transforms relative depth to bin depth while preserving depth priors. We then design a lightweight High-resolution Side Adaptor (HSA) for CLIP, enhancing its spatial feature for better scene understanding. 
+To fully leverage these models with strong data priors, we introduce two key adaptations. We first integrate a depth adaptor composed of a ZoeDepth head and low-rank adaptation (LoRA), which transforms relative depth to bin depth while preserving depth priors. We then design a lightweight High-resolution Side Adaptor (HSA) for CLIP, enhancing its spatial features for better scene understanding.
 Beyond that, we address the long-tail problem by proposing a Priority-Concerned Feature Alignment (PCFA) strategy, which prioritizes rare objects and filters noisy pseudo supervision. 
 We also design a pluggable Deformable Temporal Fusion (DTF) module to aggregate 3D features across multiple sequential frames. 
 With only 46M trainable parameters and zero manual semantic labels, our model, dubbed VEON*, achieves 15.19 mIoU on the large-scale Occ3D-nuScenes dataset. It also dramatically surpasses the previous work by ~20% on the language-driven 3D object retrieval task. 
-Qualitative results further demonstrate the capability of our model to discover rare open-world objects, such as stairs, drainage, trash bags, etc. This proves that our VEON* models are not only label-efficient and parameter-efficient, but also provide precise and fine-grained 3D semantic representation for open-vocabulary scene understanding. 
+Qualitative results further demonstrate the capability of our model to discover rare open-world objects, such as stairs, drainage, and trash bags. This proves that our VEON* models are label-efficient and parameter-efficient and also provide precise and fine-grained 3D semantic representations for open-vocabulary scene understanding.
           </p>
         </div>
       </div>
@@ -167,10 +167,10 @@ Qualitative results further demonstrate the capability of our model to discover 
                             <div class="content has-text-justified">
                                 <p>
     Main idea of our VEON* framework. 
-    <b>Left: </b> Referring to their strong data prior, 2D vision-language foundation models (e.g., CLIP) greatly benefit open-vocabulary (OV) 2D perception tasks. 
-	Inspired by this, when handling 3D open-vocabulary perception tasks, we propose integrating not only a vision-language foundation model, but also a depth foundation model. 
-		<b> Right: </b> The common pipeline of building a 3D occupancy model is to train a unified 2D backbone for depth estimation and semantic extraction from scratch. 
-	In contrast, we design a decoupled pipeline that assembles and adapts both a depth foundation model (e.g., MiDaS) and a vision-language foundation model (e.g., CLIP), for open-vocabulary 3D occupancy prediction.
+    <b>Left: </b> Thanks to their strong data priors, 2D vision-language foundation models (e.g., CLIP) greatly benefit open-vocabulary (OV) 2D perception tasks.
+	Inspired by this, when handling 3D open-vocabulary perception tasks, we propose integrating not only a vision-language foundation model but also a depth foundation model.
+		<b> Right: </b> The common pipeline for building a 3D occupancy model is to train a unified 2D backbone for depth estimation and semantic extraction from scratch.
+	In contrast, we design a decoupled pipeline that assembles and adapts both a depth foundation model (e.g., MiDaS) and a vision-language foundation model (e.g., CLIP) for open-vocabulary 3D occupancy prediction.
                                 </p>
                                 </p>
                             </div>
@@ -193,9 +193,9 @@ Qualitative results further demonstrate the capability of our model to discover 
 Framework overview. Our VEON* consists of two training stages: depth pretraining and occupancy prediction. 
 <b> Left: </b> In the depth pretraining stage (i.e., stage 1), we adapt the MiDaS backbone with a relative-metric-bin depth transformation adaptor to estimate the bin depth for LSS feature lifting. 
 Low-rank adaptation (LoRA) is integrated for enhanced domain transfer. 
-<b> Right: </b> In the occupancy prediction stage (i.e., stage 2), we unleash the power of CLIP via equipping a High-resolution Side Adaptor (HSA). 
+<b> Right: </b> In the occupancy prediction stage (i.e., stage 2), we unleash the power of CLIP by equipping it with a High-resolution Side Adaptor (HSA).
 The refined high-resolution CLIP semantic features are lifted via LSS and then passed through 3D convolutions for 3D occupancy. 
-		The network reserves the capability of recognizing open-world objects by aligning the 3D representation with 2D language-aligned embeddings, determined by the 2D open-vocabulary segmentor SAN. 
+		The network retains the capability of recognizing open-world objects by aligning the 3D representation with 2D language-aligned embeddings, determined by the 2D open-vocabulary segmentor SAN.
     The alignment process is conducted in a priority-concerned manner, prioritizing rare objects.  
 		Besides, the network can optionally exploit temporal information via our Deformable Temporal Fusion (DTF) module for better performance. 
                                 </p>
@@ -220,9 +220,9 @@ The refined high-resolution CLIP semantic features are lifted via LSS and then p
                             </div>
                             <div class="content has-text-justified">
                                 <p>
-                                  Performance of our VEON* on Occ3D-nuScenes occupancy benchmark (validation set) without any manual semantic labels. 
-                                  Our VEON* models surpass the previous methods using no semantic labels by large margin. 
-                                  This proves that our VEON* models can learn dense representation in the 3D space that has rich semantic information. 
+                                  Performance of our VEON* on the Occ3D-nuScenes occupancy benchmark (validation set) without any manual semantic labels.
+                                  Our VEON* models surpass the previous methods using no semantic labels by a large margin.
+                                  This proves that our VEON* models can learn a dense representation in 3D space that contains rich semantic information.
                                 </p>
                             </div>
                         </div>
@@ -234,7 +234,7 @@ The refined high-resolution CLIP semantic features are lifted via LSS and then p
             <div class="container is-max-desktop">
                 <div class="columns is-centered has-text-centered">
                     <div class="column is-">
-                        <h2 class="title is-3">Language-Driven Object Retreieval</h2>
+                        <h2 class="title is-3">Language-Driven Object Retrieval</h2>
                         <div class="content has-text-justified">
 
 
@@ -246,7 +246,7 @@ The refined high-resolution CLIP semantic features are lifted via LSS and then p
                                 <p>
                                   Results on the open-vocabulary language-driven object retrieval benchmark proposed in POP-3D. 
                                   Our VEON* models achieve mAPs between 30% and 41%, significantly outperforming all previous methods. 
-                                  The 3D representation output from VEON* models aligns well with language embeddings of CLIP, with impressive capability of handling open-vocabulary tasks. 
+                                  The 3D representation output from VEON* models aligns well with language embeddings of CLIP, with an impressive ability to handle open-vocabulary tasks.
                                 </p>
                             </div>
                         </div>
@@ -273,7 +273,7 @@ The refined high-resolution CLIP semantic features are lifted via LSS and then p
                             <div class="content has-text-justified">
                                 <p>
 Visualization of occupancy prediction on the Occ3D-nuScenes occupancy benchmark (validation set). 
-We select the VEON-L and the VEON*-L-T3 variant without any manual semantic labels, meaning that no 3D semantic labels is needed for obtaining the illustrated results. 
+We select the VEON-L and VEON*-L-T3 variants without any manual semantic labels, meaning that no 3D semantic labels are needed to obtain the illustrated results.
 We visualize the surrounding images (column 1), ground truth and predicted occupancy (columns 2-3), and the retrieval results of certain open-vocabulary classes (columns 4-5). 
 Our VEON/VEON* models demonstrate the strong capability of recognizing unseen objects (in orange), such as stairs, gravel, road signs, trucks, plants, drainage, trash bags, and trash cans. 
                                 </p>
